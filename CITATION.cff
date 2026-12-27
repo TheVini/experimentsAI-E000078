@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000078: Ensembles of ternary CNNs against one dense CNN and one wide ternary CNN at equal total bits on CIFAR-10"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000078"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Ensembles are a way to spend a bit budget on several small networks instead of one large one; for ternary-weight networks the comparison at equal total bits is not documented. On CIFAR-10 we compared, at the bit budget of a dense CNN of width 0.5 (16 bits per counted weight, ternary weights at log2 3 bits), the dense CNN, one wide ternary CNN and ensembles of 2, 4 and 8 narrower ternary CNNs, each arm tuned with independent random search and run on 8 seeds (exploratory, reduced protocol). The ensemble of 4 reached 90.14% against 85.97% for the dense CNN (+4.17 pp, 95% CI 4.00 to 4.34) and was not worse than the single wide ternary CNN (90.31%) by more than 0.5 pp (-0.17 pp, CI -0.39 to +0.05); the ensemble of 2 was slightly better than it (+0.37 pp) and the ensemble of 8 clearly worse (-1.94 pp). The budget leaves out the full-precision first and last layers of each member, which make the ensembles use up to 20% more bits in total. Scope is one small CNN and one dataset; the result is suggestive."
+keywords:
+  - "ensembles"
+  - "ternary weights"
+  - "equal bits"
+  - "non-inferiority"
+  - "CIFAR-10"

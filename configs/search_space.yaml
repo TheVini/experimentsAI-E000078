@@ -1,0 +1,18 @@
+# E000078 (EXPLORATORY, reduced protocol). Ensembles of ternary CNNs against one dense CNN and one wide ternary CNN at EQUAL TOTAL BITS, CIFAR-10.
+# Budget = bits of the dense CNN at width 0.5 with 16 bits per counted weight (counted weights: three inner convolutions and the two head layers; the first convolution,
+# classifier, batch norms and biases stay in full precision and are reported separately). Ternary arms cost log2(3) bits per counted weight; the width multiplier of the member
+# network solves members x log2(3) x counted_weights(width) = budget (src/model.py).
+# Per arm (the 'member' network): 8 INDEPENDENT random-search trials (own random stream), each with 2 tuning seeds, 30 epochs (same length as the final runs), score = mean validation
+# accuracy of the single member network on a fixed 5k hold-out (the 45k/5k split of E000007). Full protocol would be 12 trials x 3 tuning seeds and 10 final seeds; see the README.
+sampler_seed: 20261278
+n_trials: 8
+epochs_tune: 30
+epochs_final: 30           # full 50k train, accuracy of the ensemble (mean of the member softmax outputs) on the 10k test set at the last epoch
+tune_seeds: [1000, 1001]
+batch_size: 256
+space:                     # log-uniform ranges [low, high]
+  lr:             [3.0e-4, 1.0e-2]
+  weight_decay:   [1.0e-5, 1.0e-1]
+  head_init_mult: [0.1, 3.0]
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+arms: [dense, single, ens2, ens4, ens8]

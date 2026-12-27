@@ -1,0 +1,21 @@
+{
+ "arm": "dense",
+ "seed": 3,
+ "cfg": {
+  "lr": 0.00906034874820947,
+  "weight_decay": 0.0012961491930834912,
+  "head_init_mult": 0.3809856160489464
+ },
+ "acc": 85.85000038146973,
+ "nll": 0.42911937832832336,
+ "member_acc_mean": 85.85000038146973,
+ "member_accs": [
+  85.85000038146973
+ ],
+ "train_seconds": 32.70644634900964,
+ "diverged": false,
+ "n_diverged": 0,
+ "members": 1,
+ "counted_bits": 1425408.0,
+ "other_bits": 52896.0
+}

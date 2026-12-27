@@ -1,0 +1,16 @@
+[project]
+name = "e078-ternary-ensembles-equal-bits"
+version = "0.1.0"
+description = "ExperimentsAI E000078: ensembles of ternary CNNs against one dense or one wide ternary CNN at equal total bits, CIFAR-10"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

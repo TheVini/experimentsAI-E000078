@@ -1,0 +1,179 @@
+id: E000078
+title: Ensembles of ternary CNNs against one dense CNN and one wide ternary CNN at equal total bits on CIFAR-10
+slug: ternary-ensembles-equal-bits
+status: concluded
+derived_from: E000083
+techniques:
+- absmean ternary weights (BitNet b1.58)
+- deep ensembles (averaged softmax)
+- equal total bit budget (log2 3 bits per ternary weight, 16 bits per dense weight)
+- non-inferiority test
+- independent tuning draws per arm, same-length tuning
+references:
+- title: 'Deep Ensembles on a Fixed Memory Budget: One Wide Network or Several Thinner Ones? (arXiv:2005.07292), found in
+    the 2026-12-27 search'
+  url: https://arxiv.org/abs/2005.07292
+  reason: 'full-precision networks on CIFAR-100: at large enough budgets the best split of a fixed parameter count is an ensemble
+    of several thinner networks; no quantization, budget counted in parameters'
+- title: 'Binary Ensemble Neural Network: More Bits per Network or More Networks per Bit? (arXiv:1806.07550), found in the
+    2026-12-27 search'
+  url: https://arxiv.org/abs/1806.07550
+  reason: ensembles of binary networks improve accuracy; the memory is proportional to the number of members, so the comparison
+    is not at equal total bits against a single larger network
+- title: E000083 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000083
+  reason: 'parent: the equal-bit accounting (log2 3 bits per ternary weight, 16 bits per dense weight, counted layers) and
+    the single wide ternary CNN'
+fields:
+- image classification
+- low-bit neural networks
+- ensembles
+hypothesis:
+  h1: On CIFAR-10 with the CNN of E000007 (AdamW, one-cycle, 30 epochs, flip-and-crop augmentation, 8 final seeds; each arm's
+    member network tuned with 8 independent trials of 2 tuning seeds), at an equal total budget of bits (the budget of the
+    dense CNN at width 0.5 with 16 bits per counted weight; ternary weights cost log2 3 bits), an ensemble of N = 4 absmean-ternary
+    CNNs (softmax outputs averaged, each member of width about 0.79) (A) beats the dense CNN by more than 0.5 pp and (B) is
+    not worse than the single wide ternary CNN (width about 1.59) by more than 0.5 pp (non-inferiority). Ensembles of N =
+    2 and 8 are tested in the same Holm family of 6 contrasts but H1 needs only A_4 and B_4.
+  h0: A_4 or B_4 is not shown.
+  preregistered_on: '2026-12-27'
+  preregistered_commit: bdf92cae
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- ensembles
+- ternary weights
+- equal bits
+- non-inferiority
+- CIFAR-10
+pros:
+- Pre-registered thresholds, a primary ensemble size (N = 4) fixed before the run and a reduced-protocol marker; five arms
+  each tuned with 8 independent trials of 2 tuning seeds at the final length, 8 final seeds, equal counted bits verified within
+  1% (realized 1.416 to 1.433 Mbit)
+- 'Shows a clear, large effect against the dense baseline (+4.17 pp at N = 4) and a non-inferiority result against the strongest
+  single network at the same counted bits, and maps the ensemble size: N = 2 best (90.68%), N = 4 equal to the single wide
+  ternary CNN, N = 8 clearly worse'
+- Reports the bits that the budget leaves out (full-precision parts of every member) and member accuracy, so the cost of ensembling
+  can be judged
+cons:
+- 'Exploratory by design: 8 seeds and 8 trials of 2 tuning seeds per arm instead of 10 and 12 of 3, so each arm''s tuned optimum
+  is noisy (best validation accuracy exceeds the median by 0.8 to 2 pp)'
+- The budget counts only the five inner layers; counting the full-precision parts of each member the ensembles use more bits
+  (+20% for N = 4 against the dense CNN) and several times the training and inference compute, so 'equal bits' is true only
+  for the counted layers
+- The dense baseline at width 0.5 is weak (85.97%) and gives the ensembles a large margin; the ensembles are tuned as single
+  members, not as ensembles; one small CNN, one dataset, one training length and softmax averaging only
+potential_benefits: 'A concrete data point for memory-constrained deployment of ternary networks: at a fixed counted-bit budget
+  a small ensemble of 2 to 4 ternary CNNs matches or slightly exceeds one wide ternary CNN and far exceeds a dense CNN, while
+  an ensemble of 8 too-narrow members does not'
+conclusion: 'Suggestive, exploratory (8 seeds and 8 trials of 2 tuning seeds per arm instead of 10 and 12 of 3): H1 is supported.
+  At equal total counted bits (the budget of the dense CNN at width 0.5, 16 bits per weight; ternary weights at log2 3 bits)
+  an ensemble of 4 absmean-ternary CNNs of width 0.79 reached 90.14 +- 0.17% on CIFAR-10 against 85.97 +- 0.13% for the dense
+  CNN (A_4: +4.17 pp [4.00, 4.34], Holm p < 1e-15) and was not worse than the single wide ternary CNN (width 1.59, 90.31 +-
+  0.23%) by more than 0.5 pp (B_4: -0.17 pp [-0.39, +0.05], non-inferiority Holm p = 0.006). The pre-registered claim is about
+  the dense baseline and about non-inferiority, not about a gain over the single wide ternary CNN: ensembles of 4 did not
+  beat it (exploratory -0.17 pp, interval includes 0); only the ensemble of 2 did (+0.37 pp [0.14, 0.59], exploratory), and
+  the ensemble of 8 members of width 0.56 lost 1.94 pp [1.74, 2.13] to it (B_8 not shown) because each member is weak (85.0%).
+  My expectation for the single wide ternary CNN was right (90.3%) but the dense CNN at width 0.5 reached only 85.97% (I expected
+  87.5 to 88.5), which enlarges A. Limits: the budget counts only the five inner layers; the full-precision first convolution
+  and classifier of every member are not counted and total 0.05, 0.17, 0.24, 0.34 and 0.48 Mbit for dense, single, 2, 4 and
+  8 members (16 bits each), so with them the ensemble of 4 uses 20% more bits than the dense CNN and 10% more than the single
+  wide ternary CNN; compute is several times larger (323 s against 34 s per seed); one small CNN, one dataset.'
+abstract: Ensembles are a way to spend a bit budget on several small networks instead of one large one; for ternary-weight
+  networks the comparison at equal total bits is not documented. On CIFAR-10 we compared, at the bit budget of a dense CNN
+  of width 0.5 (16 bits per counted weight, ternary weights at log2 3 bits), the dense CNN, one wide ternary CNN and ensembles
+  of 2, 4 and 8 narrower ternary CNNs, each arm tuned with independent random search and run on 8 seeds (exploratory, reduced
+  protocol). The ensemble of 4 reached 90.14% against 85.97% for the dense CNN (+4.17 pp, 95% CI 4.00 to 4.34) and was not
+  worse than the single wide ternary CNN (90.31%) by more than 0.5 pp (-0.17 pp, CI -0.39 to +0.05); the ensemble of 2 was
+  slightly better than it (+0.37 pp) and the ensemble of 8 clearly worse (-1.94 pp). The budget leaves out the full-precision
+  first and last layers of each member, which make the ensembles use up to 20% more bits in total. Scope is one small CNN
+  and one dataset; the result is suggestive.
+exploratory:
+  final_seeds: 8
+  tuning_draws: 8
+  full_protocol:
+    final_seeds: 10
+    tuning_draws: 12
+  reason: the five arms train 16 member networks per seed and the wide ternary arm is about 2.5 times the cost of the base
+    CNN; the full protocol (12 trials x 3 tuning seeds, 10 seeds) would need about 6 GPU hours against about 4 hours for the
+    reduced one, which is the default for the tier of this item
+concluded_on: '2026-12-27'
+findings:
+- id: F-205
+  kind: positive
+  statement: 'Suggestive, exploratory (8 seeds, 8 trials of 2 tuning seeds per arm): at equal counted bits on CIFAR-10 (budget
+    of the dense CNN at width 0.5), an ensemble of 4 absmean-ternary CNNs reached 90.14% against 85.97% for the dense CNN
+    (+4.17 pp [4.00, 4.34]) and was not worse than one wide ternary CNN (90.31%) by more than 0.5 pp (-0.17 pp [-0.39, +0.05]);
+    H1 supported; the full-precision parts of each member add about 20% to the bits of the ensemble of 4 against the dense
+    CNN.'
+- id: F-206
+  kind: negative
+  statement: 'Exploratory: the ensemble size matters at equal counted bits: 2 members of width 1.12 reached 90.68% (+0.37
+    pp [0.14, 0.59] over the single wide ternary CNN, uncorrected), 4 members equalled it, and 8 members of width 0.56 lost
+    1.94 pp [1.74, 2.13] (non-inferiority B_8 not shown) because each member is weak (85.0% member accuracy) although the
+    ensemble gained 3.36 pp over its members.'
+ers:
+  conclusion:
+    date: '2026-12-27'
+    N: 2.5
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 3.0
+    justification:
+      N: The two 2026-12-27 searches (snippet level) found ensembles of binary or full-precision networks at a fixed memory
+        (arXiv:2005.07292 for full precision, arXiv:1806.07550 for binary members) but no comparison of an ensemble of ternary
+        networks with a dense and a wide ternary network at equal total bits; each ingredient is known, the combination was
+        not found, so 2.5.
+      E: 'Exploratory evidence, capped at 2.5: 8 seeds and 8 trials of 2 tuning seeds per arm (full protocol 10 and 12 of
+        3); the confirmed contrasts are large and the intervals narrow (A_4 +4.17 pp [4.00, 4.34], B_4 non-inferiority Holm
+        p = 0.006), and H1 is confirmed, but only on one small CNN and one dataset, the counted-bits budget leaves out the
+        full-precision parts and the dense baseline is weak.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit bdf92cae); one-command script; CIFAR-10
+        downloads from the standard source; 04:40:50 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small CNN; no application.'
+      A: 'A hint for memory-constrained deployment of ternary networks (a small ensemble matches one wide ternary network
+        at the same counted bits), but the practical comparison against the single wide ternary CNN shows no gain, the full-precision
+        parts and the compute cost grow with the number of members, and the evidence is one small CNN on CIFAR-10: a design
+        hint, not a validated rule.'
+      C: 'Low-bit networks and ensembles are active topics: the searches returned 2020 and 2018 papers on ensembles at a fixed
+        memory and recent work on ternary and binary networks.'
+    search_queries:
+    - ensemble of small ternary or binary weight networks versus single larger network at equal memory budget CIFAR-10
+    - many small networks ensemble fixed memory budget accuracy versus one wide network, ensembles of quantized neural networks
+  last_commit:
+    date: '2026-12-27'
+    N: 2.5
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 3.0
+    justification:
+      N: The two 2026-12-27 searches (snippet level) found ensembles of binary or full-precision networks at a fixed memory
+        (arXiv:2005.07292 for full precision, arXiv:1806.07550 for binary members) but no comparison of an ensemble of ternary
+        networks with a dense and a wide ternary network at equal total bits; each ingredient is known, the combination was
+        not found, so 2.5.
+      E: 'Exploratory evidence, capped at 2.5: 8 seeds and 8 trials of 2 tuning seeds per arm (full protocol 10 and 12 of
+        3); the confirmed contrasts are large and the intervals narrow (A_4 +4.17 pp [4.00, 4.34], B_4 non-inferiority Holm
+        p = 0.006), and H1 is confirmed, but only on one small CNN and one dataset, the counted-bits budget leaves out the
+        full-precision parts and the dense baseline is weak.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit bdf92cae); one-command script; CIFAR-10
+        downloads from the standard source; 04:40:50 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small CNN; no application.'
+      A: 'A hint for memory-constrained deployment of ternary networks (a small ensemble matches one wide ternary network
+        at the same counted bits), but the practical comparison against the single wide ternary CNN shows no gain, the full-precision
+        parts and the compute cost grow with the number of members, and the evidence is one small CNN on CIFAR-10: a design
+        hint, not a validated rule.'
+      C: 'Low-bit networks and ensembles are active topics: the searches returned 2020 and 2018 papers on ensembles at a fixed
+        memory and recent work on ternary and binary networks.'
+    search_queries:
+    - ensemble of small ternary or binary weight networks versus single larger network at equal memory budget CIFAR-10
+    - many small networks ensemble fixed memory budget accuracy versus one wide network, ensembles of quantized neural networks
