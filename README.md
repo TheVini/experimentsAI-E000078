@@ -14,9 +14,10 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | Suggestive, exploratory (8 seeds and 8 trials of 2 tuning seeds per arm instead of 10 and 12 of 3): H1 is supported. At equal total counted bits (the budget of the dense CNN at width 0.5, 16 bits per weight; ternary weights at log2 3 bits) an ensemble of 4 absmean-ternary CNNs of width 0.79 reached 90.14 +- 0.17% on CIFAR-10 against 85.97 +- 0.13% for the dense CNN (A_4: +4.17 pp [4.00, 4.34], Holm p < 1e-15) and was not worse than the single wide ternary CNN (width 1.59, 90.31 +- 0.23%) by more than 0.5 pp (B_4: -0.17 pp [-0.39, +0.05], non-inferiority Holm p = 0.006). The pre-registered claim is about the dense baseline and about non-inferiority, not about a gain over the single wide ternary CNN: ensembles of 4 did not beat it (exploratory -0.17 pp, interval includes 0); only the ensemble of 2 did (+0.37 pp [0.14, 0.59], exploratory), and the ensemble of 8 members of width 0.56 lost 1.94 pp [1.74, 2.13] to it (B_8 not shown) because each member is weak (85.0%). My expectation for the single wide ternary CNN was right (90.3%) but the dense CNN at width 0.5 reached only 85.97% (I expected 87.5 to 88.5), which enlarges A. Limits: the budget counts only the five inner layers; the full-precision first convolution and classifier of every member are not counted and total 0.05, 0.17, 0.24, 0.34 and 0.48 Mbit for dense, single, 2, 4 and 8 members (16 bits each), so with them the ensemble of 4 uses 20% more bits than the dense CNN and 10% more than the single wide ternary CNN; compute is several times larger (323 s against 34 s per seed); one small CNN, one dataset. |
 | Concluded on | 2026-12-27 |
 | Fields that may benefit | image classification, low-bit neural networks, ensembles |
-| Relevance at conclusion | 2.35 |
-| Relevance at last commit | 2.35 |
-| DOI (Zenodo) | pending |
+| Relevance at conclusion | 2.35N 2.5 · E 2.5 · R 3 · T 1.25 · A 1.5 · C 3 |
+| Relevance at last commit | 2.35N 2.5 · E 2.5 · R 3 · T 1.25 · A 1.5 · C 3 |
+| DOI (Zenodo) | [10.5281/zenodo.25701665](https://doi.org/10.5281/zenodo.25701665) (all versions); v1.0.0: [10.5281/zenodo.25701666](https://doi.org/10.5281/zenodo.25701666) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000078](https://huggingface.co/datasets/Vigomba/experimentsAI-E000078) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
